@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VoxScan - Corrija a Perspectiva do seu Documento</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0D1117" />
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. Libraries (Loaded as globals) -->
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+    <!-- OpenCV (Async loading handled by React) -->
+    <script async src="https://docs.opencv.org/4.9.0/opencv.js" type="text/javascript"></script>
+
+    <script>
+      // Configure PDF.js worker explicitly
+      if (typeof pdfjsLib !== "undefined") {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      }
+    </script>
+  </head>
+  <body class="bg-[#0D1117] text-[#C9D1D9]">
+    <div id="root" class="h-screen w-full flex flex-col"></div>
+    
+    <!-- Entry Point -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

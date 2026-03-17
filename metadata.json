@@ -1,0 +1,5 @@
+{
+  "name": "VoxScan",
+  "description": "VoxScan: Uma aplicação para corrigir a perspectiva de imagens e documentos PDF ajustando seus cantos. Os usuários podem carregar um arquivo, manipular os cantos do documento e exportar a versão corrigida como PNG ou PDF.",
+  "requestFramePermissions": []
+}
