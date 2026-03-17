@@ -5,66 +5,194 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Backgrounds */
+    --bg-primary: #0D1117;
+    --bg-secondary: #161B22;
+    --bg-tertiary: #21262D;
+    --bg-canvas: #1c2b3a;
+    --bg-overlay: rgba(0, 0, 0, 0.5);
+
+    /* Borders */
+    --border-primary: #30363D;
+    --border-hover: #8B949E;
+
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: #C9D1D9;
+    --text-muted: #8B949E;
+
+    /* Primary Accent */
+    --color-primary: #2F81F7;
+    --color-primary-hover: #388BFD;
+    --color-primary-active: #1F6FEB;
+
+    /* Danger Accent */
+    --color-danger: #DA3633;
+    --color-danger-hover: #F85149;
+    --color-danger-active: #B62324;
+
+    /* Success Accent */
+    --color-success: #238636;
+    --color-success-hover: #2EA043;
+    --color-success-active: #1A6B29;
+  }
+
   body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-family: 'Inter', sans-serif;
-    @apply bg-[#0D1117] text-[#C9D1D9] m-0 p-0 overflow-hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
   }
   
   #root {
-    @apply h-screen w-full;
+    height: 100vh;
+    width: 100%;
   }
 }
 
 @layer components {
   /* Buttons */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-3 py-2 sm:px-5 sm:py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#0D1117] disabled:opacity-50 disabled:cursor-not-allowed select-none;
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 sm:px-5 sm:py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none;
   }
   
   .btn-primary {
-    @apply bg-[#2F81F7] text-white border-transparent hover:bg-[#388BFD] focus:ring-[#388BFD] hover:shadow-lg hover:shadow-[#2F81F7]/30 transform hover:-translate-y-0.5 active:translate-y-0;
+    background-color: var(--color-primary);
+    color: var(--text-primary);
+    border: 1px solid transparent;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: 0 4px 14px 0 rgba(47, 129, 247, 0.3);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    background-color: var(--color-primary-active);
+    transform: translateY(0);
+  }
+  .btn-primary:focus {
+    --tw-ring-color: var(--color-primary-hover);
+    --tw-ring-offset-color: var(--bg-primary);
   }
 
   .btn-secondary {
-    @apply bg-[#21262D] text-[#C9D1D9] border border-[#30363D] hover:bg-[#30363D] hover:border-[#8B949E] focus:ring-[#8B949E] active:bg-[#39414c] transform hover:-translate-y-0.5 active:translate-y-0;
+    background-color: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-primary);
+  }
+  .btn-secondary:hover {
+    background-color: var(--border-primary);
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+  }
+  .btn-secondary:active {
+    background-color: var(--bg-tertiary);
+    transform: translateY(0);
+  }
+  .btn-secondary:focus {
+    --tw-ring-color: var(--border-hover);
+    --tw-ring-offset-color: var(--bg-primary);
   }
 
   .btn-danger {
-    @apply bg-[#DA3633] text-white border-transparent hover:bg-[#F85149] focus:ring-[#F85149] hover:shadow-lg hover:shadow-[#DA3633]/30 transform hover:-translate-y-0.5 active:translate-y-0;
+    background-color: var(--color-danger);
+    color: var(--text-primary);
+    border: 1px solid transparent;
+  }
+  .btn-danger:hover {
+    background-color: var(--color-danger-hover);
+    box-shadow: 0 4px 14px 0 rgba(218, 54, 51, 0.3);
+    transform: translateY(-1px);
+  }
+  .btn-danger:active {
+    background-color: var(--color-danger-active);
+    transform: translateY(0);
+  }
+  .btn-danger:focus {
+    --tw-ring-color: var(--color-danger-hover);
+    --tw-ring-offset-color: var(--bg-primary);
   }
 
   .btn-success {
-    @apply bg-[#238636] text-white border-transparent hover:bg-[#2EA043] focus:ring-[#2EA043] hover:shadow-lg hover:shadow-[#238636]/30 transform hover:-translate-y-0.5 active:translate-y-0;
+    background-color: var(--color-success);
+    color: var(--text-primary);
+    border: 1px solid transparent;
+  }
+  .btn-success:hover {
+    background-color: var(--color-success-hover);
+    box-shadow: 0 4px 14px 0 rgba(35, 134, 54, 0.3);
+    transform: translateY(-1px);
+  }
+  .btn-success:active {
+    background-color: var(--color-success-active);
+    transform: translateY(0);
+  }
+  .btn-success:focus {
+    --tw-ring-color: var(--color-success-hover);
+    --tw-ring-offset-color: var(--bg-primary);
   }
 
   .btn-icon {
-    @apply px-3 py-2 text-[#C9D1D9] hover:bg-[#21262D] focus:ring-[#8B949E];
+    @apply px-3 py-2 rounded-lg transition-colors;
+    color: var(--text-secondary);
+  }
+  .btn-icon:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+  }
+  .btn-icon:focus {
+    --tw-ring-color: var(--border-hover);
   }
 
   .btn-filter {
-    @apply w-full text-sm font-semibold rounded-lg px-3 py-2.5 transition-colors duration-200 flex items-center justify-center gap-2 bg-[#30363D] text-[#C9D1D9] hover:bg-[#3d444c];
+    @apply w-full text-sm font-semibold rounded-lg px-3 py-2.5 transition-colors duration-200 flex items-center justify-center gap-2;
+    background-color: var(--border-primary);
+    color: var(--text-secondary);
   }
-
+  .btn-filter:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+  }
   .btn-filter.active {
-    @apply bg-[#2F81F7] text-white;
+    background-color: var(--color-primary);
+    color: var(--text-primary);
   }
 
   /* Inputs & Panels */
   .panel {
-    @apply bg-[#161B22] border border-[#30363D] rounded-xl p-5;
+    @apply rounded-xl p-5 shadow-xl;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
   }
 
   .input-field {
-    @apply w-full bg-[#0D1117] border border-[#30363D] rounded-lg px-3 py-2 text-sm text-[#C9D1D9] placeholder-[#8B949E] focus:outline-none focus:ring-2 focus:ring-[#2F81F7] focus:border-[#2F81F7] transition-colors;
+    @apply w-full rounded-lg px-3 py-2 text-sm transition-colors;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    color: var(--text-secondary);
+  }
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+  .input-field:focus {
+    outline: none;
+    --tw-ring-offset-width: 0px;
+    --tw-ring-color: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), 0 0 transparent;
   }
 }
 
 /* --- Edit Canvas --- */
 .canvas-container {
-    background-image: radial-gradient(#30363D 1px, transparent 1px);
+    background-image: radial-gradient(var(--border-primary) 1px, transparent 1px);
     background-size: 20px 20px;
+    background-color: var(--bg-canvas);
 }
 
 #loupe-canvas {
@@ -72,23 +200,8 @@
   pointer-events: none;
   z-index: 50;
   border-radius: 50%;
-  border: 3px solid white;
+  border: 3px solid var(--text-primary);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-}
-
-/* --- Thumbnails --- */
-#thumbnails-container {
-  scrollbar-width: thin;
-  scrollbar-color: #30363D #161B22;
-}
-
-.thumbnail-item {
-  @apply relative flex flex-col items-center gap-2 cursor-pointer p-2 rounded-md border-2 border-transparent transition-all duration-200;
-  transition: transform 0.2s ease-in-out;
-}
-
-.thumbnail-item:hover {
-  @apply bg-[#21262D] border-[#30363D];
 }
 
 /* --- Range Slider --- */
@@ -97,7 +210,7 @@ input[type='range'] {
   appearance: none;
   width: 100%;
   height: 6px;
-  background: #30363D;
+  background: var(--border-primary);
   border-radius: 5px;
   outline: none;
 }
@@ -107,8 +220,8 @@ input[type='range']::-webkit-slider-thumb {
   appearance: none;
   width: 18px;
   height: 18px;
-  background: #C9D1D9;
+  background: var(--text-secondary);
   border-radius: 50%;
   cursor: pointer;
-  border: 2px solid #2F81F7;
+  border: 2px solid var(--color-primary);
 }

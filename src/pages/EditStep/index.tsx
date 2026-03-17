@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowLeft, RotateCw, Redo2, Check } from 'lucide-react';
+import { X, RotateCcw, RotateCw, Check } from 'lucide-react';
 import { CONSTANTS, Point } from '../../utils/constants';
+import { Logo } from '../../components/Logo';
+import { CancelModal } from '../../components/CancelModal';
+import { strings } from '../../utils/strings';
 
 interface EditStepProps {
   imageSrc: string;
@@ -19,6 +22,7 @@ export const EditStep = ({ imageSrc, initialPoints, onConfirm, onCancel }: EditS
   const [rotation, setRotation] = useState(0);
   const [draggingIdx, setDraggingIdx] = useState<number | null>(null);
   const [canvasDims, setCanvasDims] = useState({ w: 0, h: 0, scale: 1 });
+  const [showCancelModal, setShowCancelModal] = useState(false);
 
   // Load Image
   useEffect(() => {
@@ -85,13 +89,12 @@ export const EditStep = ({ imageSrc, initialPoints, onConfirm, onCancel }: EditS
     }
   };
 
-  // Initialize Canvas & Points
-  useEffect(() => {
+  const calculateDimsAndPoints = (forceReset = false) => {
     if (!imgObj || !wrapperRef.current || !canvasRef.current) return;
 
     const wrapper = wrapperRef.current;
     const maxWidth = wrapper.clientWidth * 0.95;
-    const maxHeight = window.innerHeight * 0.7;
+    const maxHeight = window.innerHeight * 0.65; // Adjusted slightly for new header
 
     const isRotated = rotation % 180 !== 0;
     const imgW = isRotated ? imgObj.height : imgObj.width;
@@ -103,8 +106,8 @@ export const EditStep = ({ imageSrc, initialPoints, onConfirm, onCancel }: EditS
 
     setCanvasDims({ w: displayW, h: displayH, scale });
 
-    if (points.length === 0) {
-      if (initialPoints) {
+    if (points.length === 0 || forceReset) {
+      if (initialPoints && !forceReset) {
           setPoints(initialPoints);
       } else {
         const detected = detectCorners(imgObj);
@@ -116,7 +119,16 @@ export const EditStep = ({ imageSrc, initialPoints, onConfirm, onCancel }: EditS
         }
       }
     }
+  };
+
+  // Initialize Canvas & Points
+  useEffect(() => {
+    calculateDimsAndPoints();
   }, [imgObj, rotation]); // Re-run on rotation
+
+  const handleReset = () => {
+    calculateDimsAndPoints(true);
+  };
 
   // Draw Loop
   useEffect(() => {
@@ -290,18 +302,43 @@ export const EditStep = ({ imageSrc, initialPoints, onConfirm, onCancel }: EditS
   };
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#0D1117]">
-      {/* Action Bar */}
-      <div className="flex-shrink-0 w-full flex justify-between items-center px-6 py-3 border-b border-[#30363D]">
-        <div className="flex items-center gap-2">
-            <button onClick={onCancel} className="btn btn-icon"><ArrowLeft className="w-5 h-5" /> <span className="hidden sm:inline">Voltar</span></button>
-            <button onClick={() => setPoints([])} className="btn btn-icon"><RotateCw className="w-5 h-5" /> <span className="hidden sm:inline">Reiniciar</span></button>
-            <button onClick={() => setRotation((r) => (r + 90) % 360)} className="btn btn-icon"><Redo2 className="w-5 h-5" /> <span className="hidden sm:inline">Girar 90°</span></button>
+    <div className="w-full h-full flex flex-col bg-[var(--bg-primary)]">
+      {/* Header */}
+      <div className="flex-shrink-0 w-full flex flex-col bg-[var(--bg-primary)]">
+        <div className="flex items-center px-6 py-4 border-b border-[var(--border-primary)]">
+          <div className="flex items-center gap-2">
+            <Logo className="w-6 h-6" />
+            <span className="font-bold text-lg tracking-wide ml-1 text-[var(--text-primary)]">
+              {strings.header.title}
+            </span>
+          </div>
         </div>
-        <button onClick={processCrop} className="btn btn-primary"><Check className="w-5 h-5" /> <span>Finalizar</span></button>
+        
+        {/* Action Bar */}
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-primary)]">
+          <div className="flex items-center gap-2 sm:gap-4">
+              <button onClick={() => setShowCancelModal(true)} className="btn-icon flex items-center gap-2 text-sm font-medium">
+                <X className="w-4 h-4" /> <span>{strings.edit.cancel}</span>
+              </button>
+              <button onClick={handleReset} className="btn-icon flex items-center gap-2 text-sm font-medium">
+                <RotateCcw className="w-4 h-4" /> <span>{strings.edit.reset}</span>
+              </button>
+              <button onClick={() => setRotation((r) => (r + 90) % 360)} className="btn-icon flex items-center gap-2 text-sm font-medium">
+                <RotateCw className="w-4 h-4" /> <span>{strings.edit.rotate}</span>
+              </button>
+          </div>
+          <button onClick={processCrop} className="btn btn-primary py-2 px-5">
+            <Check className="w-4 h-4" /> <span>{strings.edit.finish}</span>
+          </button>
+        </div>
+
+        {/* Helper Text */}
+        <div className="w-full text-center py-3 text-sm text-[var(--text-muted)]">
+          {strings.edit.helperText}
+        </div>
       </div>
 
-      <div className="flex-grow w-full flex items-center justify-center p-8 overflow-hidden bg-[#1c2b3a] canvas-container">
+      <div className="flex-grow w-full flex items-center justify-center p-8 overflow-hidden canvas-container">
         <div ref={wrapperRef} className="relative w-full h-full flex items-center justify-center">
              <canvas 
                 ref={canvasRef} 
@@ -314,9 +351,15 @@ export const EditStep = ({ imageSrc, initialPoints, onConfirm, onCancel }: EditS
                 onTouchEnd={() => { setDraggingIdx(null); if(loupeRef.current) loupeRef.current.style.display = 'none'; }}
                 className="relative z-10 cursor-crosshair shadow-2xl"
              />
-             <canvas ref={loupeRef} id="loupe-canvas" />
+             <canvas ref={loupeRef} id="loupe-canvas" style={{ display: 'none' }} />
         </div>
       </div>
+
+      <CancelModal 
+        isOpen={showCancelModal} 
+        onConfirm={onCancel} 
+        onCancel={() => setShowCancelModal(false)} 
+      />
     </div>
   );
 };

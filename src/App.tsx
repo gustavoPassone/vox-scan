@@ -5,6 +5,7 @@ import { UploadStep } from './pages/UploadStep';
 import { EditStep } from './pages/EditStep';
 import { ResultStep } from './pages/ResultStep';
 import { AlertTriangle } from 'lucide-react';
+import { strings } from './utils/strings';
 
 export const App = () => {
   const { ready, error } = useLibraryLoader();
@@ -23,7 +24,6 @@ export const App = () => {
         };
         reader.readAsDataURL(file);
     } else if (file.type === 'application/pdf') {
-        // PDF Loading logic using global pdfjsLib
         const reader = new FileReader();
         reader.onload = async (e) => {
             const typedarray = new Uint8Array(e.target?.result as ArrayBuffer);
@@ -46,25 +46,25 @@ export const App = () => {
 
   if (error) {
     return (
-      <div className="h-screen w-full flex items-center justify-center flex-col gap-4 text-center p-4">
-        <AlertTriangle className="w-12 h-12 text-red-500" />
-        <p className="text-white text-xl">{error}</p>
-        <button onClick={() => window.location.reload()} className="btn btn-primary">Recarregar</button>
+      <div className="h-screen w-full flex items-center justify-center flex-col gap-4 text-center p-4 bg-[var(--bg-primary)]">
+        <AlertTriangle className="w-12 h-12 text-[var(--color-danger)]" />
+        <p className="text-xl text-[var(--text-primary)]">{error}</p>
+        <button onClick={() => window.location.reload()} className="btn btn-primary">{strings.app.reload}</button>
       </div>
     );
   }
 
   if (!ready) {
     return (
-      <div className="h-screen w-full flex items-center justify-center flex-col gap-4">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F81F7]"></div>
-        <p className="text-[#8B949E]">Inicializando motores de processamento...</p>
+      <div className="h-screen w-full flex items-center justify-center flex-col gap-4 bg-[var(--bg-primary)]">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--color-primary)]"></div>
+        <p className="text-[var(--text-muted)]">{strings.app.loading}</p>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full bg-[var(--bg-primary)]">
       {step === 'upload' && (
         <>
             <Header />
@@ -79,7 +79,7 @@ export const App = () => {
             imageSrc={originalImage} 
             onCancel={() => setStep('upload')}
             onConfirm={(resImg) => {
-                setOriginalImage(resImg); // Reuse state for result
+                setOriginalImage(resImg);
                 setStep('result');
             }}
         />
@@ -88,7 +88,7 @@ export const App = () => {
       {step === 'result' && originalImage && (
         <ResultStep 
             imageSrc={originalImage}
-            onBack={() => setStep('upload')} // Simplified flow for this demo
+            onBack={() => setStep('upload')}
             onStartOver={() => { setOriginalImage(null); setStep('upload'); }}
         />
       )}

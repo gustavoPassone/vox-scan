@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { strings } from "../utils/strings";
 
 export const useLibraryLoader = () => {
   const [ready, setReady] = useState(false);
@@ -19,7 +20,7 @@ export const useLibraryLoader = () => {
       } else {
         attempts++;
         if (attempts > maxAttempts) {
-          setError("Tempo limite excedido ao carregar bibliotecas. Verifique sua conexão.");
+          setError(strings.app.timeoutError);
         } else {
           timeout = window.setTimeout(checkLibraries, 100);
         }
